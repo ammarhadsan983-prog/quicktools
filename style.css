@@ -56,6 +56,8 @@ button:active { transform: scale(.98); }
 .mono { font-family: ui-monospace, Consolas, monospace; }
 .hidden { display: none !important; }
 .center { text-align: center; }
+.about { max-width: 960px; margin: 16px auto 0; }
+.about p { color: var(--muted); }
 footer { margin-top: 32px; color: var(--muted); font-size: .92rem; }
 a { color: var(--accent); }
 #toast {

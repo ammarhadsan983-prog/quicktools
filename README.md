@@ -7,6 +7,15 @@ landing on slow, ad-filled sites that ask for sign-ups. QuickTools puts the
 most-needed ones on a single fast page. Everything runs locally in your
 browser: **nothing you type is ever sent anywhere.**
 
+## About
+
+QuickTools is made by **Ammar Hassan** for students and small businesses who
+keep landing on slow, ad-filled calculator sites that ask for sign-ups. This
+one is free, open source, private and fast — no sign-up, no ads, no
+tracking, and it works offline. Also check out
+[Imagine3D](https://ammarhadsan983-prog.github.io/imagine-3d/) and
+[Local Video Downloader](https://github.com/ammarhadsan983-prog/local-video-downloader).
+
 ## Tools included
 
 | Tool | What it does |
