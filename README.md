@@ -26,8 +26,7 @@ dark mode.
 ## Use it
 
 - **Online (free):** https://ammarhadsan983-prog.github.io/quicktools/
-  — published automatically to GitHub Pages on every push to `main`
-  (see `.github/workflows/deploy-pages.yml`).
+  — published free with GitHub Pages from the `main` branch.
 - **Offline / locally:** download this repo and open `index.html` in any
   browser. That's it — no build step, no dependencies, no server.
 
