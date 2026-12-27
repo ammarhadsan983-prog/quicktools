@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="QuickTools — free, simple everyday tools in one page. CGPA, attendance, percentage, WhatsApp link, password, word counter, age and unit converter. No sign-up, works offline, your data never leaves your device.">
+  <title>QuickTools — Free everyday tools, no sign-up</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧰</text></svg>">
+</head>
+<body>
+  <header>
+    <h1>🧰 QuickTools</h1>
+    <p>Free everyday tools in one page. No sign-up, no ads, works offline.<br>
+    Everything runs on your device — nothing you type is sent anywhere.</p>
+    <input id="search" type="search" placeholder="🔍 Search tools… (e.g. cgpa, whatsapp, password)" aria-label="Search tools">
+  </header>
+
+  <main id="tools">
+    <!-- CGPA -->
+    <section class="card" data-name="cgpa gpa grade calculator student semester">
+      <h2>🎓 CGPA / GPA Calculator</h2>
+      <div id="subjects"></div>
+      <div class="row">
+        <button id="addSubject" type="button">+ Add subject</button>
+        <button id="calcCgpa" type="button" class="primary">Calculate</button>
+      </div>
+      <p class="result" id="cgpaResult" aria-live="polite"></p>
+    </section>
+
+    <!-- Attendance -->
+    <section class="card" data-name="attendance calculator classes miss bunk 75 percent student">
+      <h2>📅 Attendance Calculator</h2>
+      <label>Classes attended <input id="attended" type="number" min="0" placeholder="e.g. 30"></label>
+      <label>Total classes held <input id="totalClasses" type="number" min="0" placeholder="e.g. 40"></label>
+      <label>Target % <input id="target" type="number" min="1" max="99" value="75"></label>
+      <button id="calcAttendance" type="button" class="primary">Calculate</button>
+      <p class="result" id="attendanceResult" aria-live="polite"></p>
+    </section>
+
+    <!-- Percentage -->
+    <section class="card" data-name="percentage calculator marks percent of">
+      <h2>% Percentage Calculator</h2>
+      <label>Marks obtained <input id="obtained" type="number" placeholder="e.g. 425"></label>
+      <label>Total marks <input id="totalMarks" type="number" placeholder="e.g. 550"></label>
+      <button id="calcPercentage" type="button" class="primary">Calculate</button>
+      <p class="result" id="percentageResult" aria-live="polite"></p>
+    </section>
+
+    <!-- WhatsApp -->
+    <section class="card" data-name="whatsapp link generator wa.me chat message business">
+      <h2>💬 WhatsApp Link Generator</h2>
+      <p class="hint">Make a link people tap to chat with you — perfect for shops and profiles.</p>
+      <label>Phone with country code <input id="waPhone" type="tel" placeholder="e.g. 923001234567"></label>
+      <label>Pre-filled message <input id="waMessage" type="text" placeholder="Hi! I want to ask about…"></label>
+      <button id="makeWa" type="button" class="primary">Create link</button>
+      <p class="result break" id="waResult" aria-live="polite"></p>
+      <div class="row hidden" id="waActions">
+        <button id="copyWa" type="button">Copy link</button>
+        <a id="openWa" href="#" target="_blank" rel="noopener">Open chat ↗</a>
+      </div>
+    </section>
+
+    <!-- Password -->
+    <section class="card" data-name="password generator strong secure random">
+      <h2>🔑 Strong Password Generator</h2>
+      <label>Length: <span id="pwLengthLabel">16</span>
+        <input id="pwLength" type="range" min="8" max="64" value="16">
+      </label>
+      <label class="check"><input id="pwSymbols" type="checkbox" checked> Include symbols (!@#$…)</label>
+      <button id="makePw" type="button" class="primary">Generate</button>
+      <p class="result break mono" id="pwResult" aria-live="polite"></p>
+      <button id="copyPw" type="button" class="hidden">Copy password</button>
+    </section>
+
+    <!-- Word counter -->
+    <section class="card" data-name="word counter character count essay text">
+      <h2>✍️ Word Counter</h2>
+      <textarea id="wordText" rows="5" placeholder="Paste or type your text here…"></textarea>
+      <p class="result" id="wordResult" aria-live="polite">0 words · 0 characters</p>
+    </section>
+
+    <!-- Age -->
+    <section class="card" data-name="age calculator date of birth birthday">
+      <h2>🎂 Age Calculator</h2>
+      <label>Date of birth <input id="dob" type="date"></label>
+      <button id="calcAge" type="button" class="primary">Calculate age</button>
+      <p class="result" id="ageResult" aria-live="polite"></p>
+    </section>
+
+    <!-- Units -->
+    <section class="card" data-name="unit converter length weight temperature engineering">
+      <h2>📐 Unit Converter</h2>
+      <label>Value <input id="unitValue" type="number" placeholder="e.g. 100"></label>
+      <div class="row">
+        <select id="unitFrom" aria-label="From unit"></select>
+        <span aria-hidden="true">→</span>
+        <select id="unitTo" aria-label="To unit"></select>
+      </div>
+      <button id="calcUnit" type="button" class="primary">Convert</button>
+      <p class="result" id="unitResult" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <p id="noResults" class="hidden center">No tool matches that search yet. <a href="https://github.com/ammarhadsan983-prog/quicktools/issues/new">Suggest it →</a></p>
+
+  <footer>
+    <p>Open source (MIT) · Made by <a href="https://github.com/ammarhadsan983-prog">Ammar Hassan</a> ·
+    <a href="https://github.com/ammarhadsan983-prog/quicktools">Star / contribute on GitHub ⭐</a></p>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
