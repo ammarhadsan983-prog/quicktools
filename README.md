@@ -13,8 +13,7 @@ QuickTools is made by **Ammar Hassan** for students and small businesses who
 keep landing on slow, ad-filled calculator sites that ask for sign-ups. This
 one is free, open source, private and fast — no sign-up, no ads, no
 tracking, and it works offline. Also check out
-[Imagine3D](https://ammarhadsan983-prog.github.io/imagine-3d/) and
-[Local Video Downloader](https://github.com/ammarhadsan983-prog/local-video-downloader).
+[Imagine3D](https://ammarhadsan983-prog.github.io/imagine-3d/).
 
 ## Tools included
 
@@ -29,8 +28,12 @@ tracking, and it works offline. Also check out
 | 🎂 Age Calculator | Exact age in years, months and days |
 | 📐 Unit Converter | Length, weight and temperature (metric + imperial) |
 
-Plus a search box to jump straight to the tool you need, and automatic
-dark mode.
+Plus an app-style interface (v2.0): search, category filters, ⭐ favourites
+and recent tools, a dark/light theme toggle, copy-result and clear buttons,
+and extra options in every tool — percentage modes, password character
+choices with a strength meter, attendance target presets, richer word/age
+stats, and area, volume, speed and data units with live conversion.
+Theme, favourites and recents are saved only on your own device.
 
 ## Use it
 

@@ -4,56 +4,114 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="QuickTools — free, simple everyday tools in one page. CGPA, attendance, percentage, WhatsApp link, password, word counter, age and unit converter. No sign-up, works offline, your data never leaves your device.">
+  <meta name="theme-color" content="#2563eb">
   <title>QuickTools — Free everyday tools, no sign-up</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2.0">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧰</text></svg>">
+  <script>
+    // Apply saved theme before first paint (no flash).
+    try {
+      var t = localStorage.getItem("qt-theme");
+      if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
 </head>
 <body>
+  <div class="appbar">
+    <div class="appbar-inner">
+      <span class="logo" aria-hidden="true">🧰</span>
+      <span class="appname">QuickTools</span>
+      <span class="version" title="You are on the latest version">v2.0</span>
+      <span class="spacer"></span>
+      <button id="themeToggle" type="button" class="iconbtn" aria-label="Toggle dark / light theme">🌙</button>
+    </div>
+  </div>
+
   <header>
-    <h1>🧰 QuickTools</h1>
-    <p>Free everyday tools in one page. No sign-up, no ads, works offline.<br>
+    <h1>Everyday tools, one tap away</h1>
+    <p>Free tools in one fast page. No sign-up, no ads, works offline.<br>
     Everything runs on your device — nothing you type is sent anywhere.</p>
     <input id="search" type="search" placeholder="🔍 Search tools… (e.g. cgpa, whatsapp, password)" aria-label="Search tools">
+    <nav class="chips" id="chips" aria-label="Tool categories">
+      <button type="button" class="chip active" data-cat="all">All tools</button>
+      <button type="button" class="chip" data-cat="fav">⭐ Favourites</button>
+      <button type="button" class="chip" data-cat="study">🎓 Study</button>
+      <button type="button" class="chip" data-cat="social">💬 Social</button>
+      <button type="button" class="chip" data-cat="security">🔐 Security</button>
+      <button type="button" class="chip" data-cat="text">✍️ Text</button>
+      <button type="button" class="chip" data-cat="convert">📐 Converters</button>
+    </nav>
+    <div id="recentWrap" class="hidden">
+      <span class="recent-label">🕘 Recent:</span>
+      <span id="recent"></span>
+    </div>
   </header>
 
   <main id="tools">
     <!-- CGPA -->
-    <section class="card" data-name="cgpa gpa grade calculator student semester">
-      <h2>🎓 CGPA / GPA Calculator</h2>
+    <section class="card" id="tool-cgpa" data-cat="study" data-name="cgpa gpa grade calculator student semester">
+      <h2>🎓 CGPA / GPA Calculator <button type="button" class="fav" data-fav="tool-cgpa" aria-label="Favourite CGPA calculator">☆</button></h2>
       <div id="subjects"></div>
       <div class="row">
         <button id="addSubject" type="button">+ Add subject</button>
         <button id="calcCgpa" type="button" class="primary">Calculate</button>
+        <button id="clearCgpa" type="button">Clear</button>
       </div>
       <p class="result" id="cgpaResult" aria-live="polite"></p>
+      <button type="button" class="copybtn hidden" data-copy="cgpaResult">Copy result</button>
     </section>
 
     <!-- Attendance -->
-    <section class="card" data-name="attendance calculator classes miss bunk 75 percent student">
-      <h2>📅 Attendance Calculator</h2>
+    <section class="card" id="tool-attendance" data-cat="study" data-name="attendance calculator classes miss bunk 75 percent student">
+      <h2>📅 Attendance Calculator <button type="button" class="fav" data-fav="tool-attendance" aria-label="Favourite attendance calculator">☆</button></h2>
       <label>Classes attended <input id="attended" type="number" min="0" placeholder="e.g. 30"></label>
       <label>Total classes held <input id="totalClasses" type="number" min="0" placeholder="e.g. 40"></label>
       <label>Target % <input id="target" type="number" min="1" max="99" value="75"></label>
-      <button id="calcAttendance" type="button" class="primary">Calculate</button>
+      <div class="row presets">
+        <span class="hint">Target:</span>
+        <button type="button" data-target="75">75%</button>
+        <button type="button" data-target="80">80%</button>
+        <button type="button" data-target="85">85%</button>
+        <button type="button" data-target="90">90%</button>
+      </div>
+      <div class="row">
+        <button id="calcAttendance" type="button" class="primary">Calculate</button>
+        <button type="button" data-clear="attended,totalClasses,attendanceResult">Clear</button>
+      </div>
       <p class="result" id="attendanceResult" aria-live="polite"></p>
+      <button type="button" class="copybtn hidden" data-copy="attendanceResult">Copy result</button>
     </section>
 
     <!-- Percentage -->
-    <section class="card" data-name="percentage calculator marks percent of">
-      <h2>% Percentage Calculator</h2>
-      <label>Marks obtained <input id="obtained" type="number" placeholder="e.g. 425"></label>
-      <label>Total marks <input id="totalMarks" type="number" placeholder="e.g. 550"></label>
-      <button id="calcPercentage" type="button" class="primary">Calculate</button>
+    <section class="card" id="tool-percentage" data-cat="study convert" data-name="percentage calculator marks percent of increase decrease">
+      <h2>% Percentage Calculator <button type="button" class="fav" data-fav="tool-percentage" aria-label="Favourite percentage calculator">☆</button></h2>
+      <label>Mode
+        <select id="pctMode">
+          <option value="marks">Marks → percentage</option>
+          <option value="of">% of a number</option>
+          <option value="change">Increase / decrease %</option>
+        </select>
+      </label>
+      <label><span id="pctLabelA">Marks obtained</span> <input id="obtained" type="number" placeholder="e.g. 425"></label>
+      <label><span id="pctLabelB">Total marks</span> <input id="totalMarks" type="number" placeholder="e.g. 550"></label>
+      <div class="row">
+        <button id="calcPercentage" type="button" class="primary">Calculate</button>
+        <button type="button" data-clear="obtained,totalMarks,percentageResult">Clear</button>
+      </div>
       <p class="result" id="percentageResult" aria-live="polite"></p>
+      <button type="button" class="copybtn hidden" data-copy="percentageResult">Copy result</button>
     </section>
 
     <!-- WhatsApp -->
-    <section class="card" data-name="whatsapp link generator wa.me chat message business">
-      <h2>💬 WhatsApp Link Generator</h2>
+    <section class="card" id="tool-whatsapp" data-cat="social" data-name="whatsapp link generator wa.me chat message business">
+      <h2>💬 WhatsApp Link Generator <button type="button" class="fav" data-fav="tool-whatsapp" aria-label="Favourite WhatsApp link generator">☆</button></h2>
       <p class="hint">Make a link people tap to chat with you — perfect for shops and profiles.</p>
       <label>Phone with country code <input id="waPhone" type="tel" placeholder="e.g. 923001234567"></label>
       <label>Pre-filled message <input id="waMessage" type="text" placeholder="Hi! I want to ask about…"></label>
-      <button id="makeWa" type="button" class="primary">Create link</button>
+      <div class="row">
+        <button id="makeWa" type="button" class="primary">Create link</button>
+        <button type="button" data-clear="waPhone,waMessage,waResult">Clear</button>
+      </div>
       <p class="result break" id="waResult" aria-live="polite"></p>
       <div class="row hidden" id="waActions">
         <button id="copyWa" type="button">Copy link</button>
@@ -62,47 +120,69 @@
     </section>
 
     <!-- Password -->
-    <section class="card" data-name="password generator strong secure random">
-      <h2>🔑 Strong Password Generator</h2>
+    <section class="card" id="tool-password" data-cat="security" data-name="password generator strong secure random">
+      <h2>🔑 Strong Password Generator <button type="button" class="fav" data-fav="tool-password" aria-label="Favourite password generator">☆</button></h2>
       <label>Length: <span id="pwLengthLabel">16</span>
         <input id="pwLength" type="range" min="8" max="64" value="16">
       </label>
-      <label class="check"><input id="pwSymbols" type="checkbox" checked> Include symbols (!@#$…)</label>
+      <div class="checks">
+        <label class="check"><input id="pwUpper" type="checkbox" checked> A–Z</label>
+        <label class="check"><input id="pwLower" type="checkbox" checked> a–z</label>
+        <label class="check"><input id="pwNumbers" type="checkbox" checked> 0–9</label>
+        <label class="check"><input id="pwSymbols" type="checkbox" checked> Symbols (!@#$…)</label>
+      </div>
       <button id="makePw" type="button" class="primary">Generate</button>
       <p class="result break mono" id="pwResult" aria-live="polite"></p>
+      <div class="strength hidden" id="pwStrengthWrap"><div id="pwStrength"></div></div>
+      <p class="hint" id="pwStrengthLabel"></p>
       <button id="copyPw" type="button" class="hidden">Copy password</button>
     </section>
 
     <!-- Word counter -->
-    <section class="card" data-name="word counter character count essay text">
-      <h2>✍️ Word Counter</h2>
+    <section class="card" id="tool-words" data-cat="text" data-name="word counter character count essay text">
+      <h2>✍️ Word Counter <button type="button" class="fav" data-fav="tool-words" aria-label="Favourite word counter">☆</button></h2>
       <textarea id="wordText" rows="5" placeholder="Paste or type your text here…"></textarea>
       <p class="result" id="wordResult" aria-live="polite">0 words · 0 characters</p>
+      <p class="hint" id="wordExtra"></p>
+      <div class="row">
+        <button type="button" data-clear="wordText">Clear text</button>
+        <button type="button" class="copybtn" data-copy="wordResult">Copy stats</button>
+      </div>
     </section>
 
     <!-- Age -->
-    <section class="card" data-name="age calculator date of birth birthday">
-      <h2>🎂 Age Calculator</h2>
+    <section class="card" id="tool-age" data-cat="convert" data-name="age calculator date of birth birthday">
+      <h2>🎂 Age Calculator <button type="button" class="fav" data-fav="tool-age" aria-label="Favourite age calculator">☆</button></h2>
       <label>Date of birth <input id="dob" type="date"></label>
-      <button id="calcAge" type="button" class="primary">Calculate age</button>
+      <label>Age on date (optional) <input id="ageOnDate" type="date"></label>
+      <div class="row">
+        <button id="calcAge" type="button" class="primary">Calculate age</button>
+        <button type="button" data-clear="dob,ageOnDate,ageResult">Clear</button>
+      </div>
       <p class="result" id="ageResult" aria-live="polite"></p>
+      <p class="hint" id="ageExtra"></p>
+      <button type="button" class="copybtn hidden" data-copy="ageResult">Copy result</button>
     </section>
 
     <!-- Units -->
-    <section class="card" data-name="unit converter length weight temperature engineering">
-      <h2>📐 Unit Converter</h2>
+    <section class="card" id="tool-units" data-cat="convert study" data-name="unit converter length weight temperature area volume speed data engineering">
+      <h2>📐 Unit Converter <button type="button" class="fav" data-fav="tool-units" aria-label="Favourite unit converter">☆</button></h2>
       <label>Value <input id="unitValue" type="number" placeholder="e.g. 100"></label>
       <div class="row">
         <select id="unitFrom" aria-label="From unit"></select>
-        <span aria-hidden="true">→</span>
+        <button id="swapUnits" type="button" aria-label="Swap units" title="Swap">⇄</button>
         <select id="unitTo" aria-label="To unit"></select>
       </div>
-      <button id="calcUnit" type="button" class="primary">Convert</button>
+      <div class="row">
+        <button id="calcUnit" type="button" class="primary">Convert</button>
+        <button type="button" data-clear="unitValue,unitResult">Clear</button>
+      </div>
       <p class="result" id="unitResult" aria-live="polite"></p>
+      <button type="button" class="copybtn hidden" data-copy="unitResult">Copy result</button>
     </section>
   </main>
 
-  <p id="noResults" class="hidden center">No tool matches that search yet. <a href="https://github.com/ammarhadsan983-prog/quicktools/issues/new">Suggest it →</a></p>
+  <p id="noResults" class="hidden center">No tool matches that yet. <a href="https://github.com/ammarhadsan983-prog/quicktools/issues/new">Suggest it →</a></p>
 
   <section class="card about">
     <h2>About QuickTools</h2>
@@ -111,19 +191,19 @@
        age and unit converter. It was made because students and small businesses
        keep landing on slow, ad-filled calculator sites that ask for sign-ups —
        so this one has no sign-up, no ads and no tracking, and everything runs
-       privately in your browser, even offline.</p>
+       privately in your browser, even offline. Your theme, favourites and recent
+       tools are saved only on your own device.</p>
     <p>Made by <strong>Ammar Hassan</strong> ·
        <a href="https://github.com/ammarhadsan983-prog/quicktools">⭐ Star / contribute on GitHub</a> ·
-       <a href="https://ammarhadsan983-prog.github.io/imagine-3d/">🧊 Imagine3D</a> ·
-       <a href="https://github.com/ammarhadsan983-prog/local-video-downloader">⬇️ Local Video Downloader</a></p>
+       <a href="https://ammarhadsan983-prog.github.io/imagine-3d/">🧊 Imagine3D</a></p>
   </section>
 
   <footer>
-    <p>Open source (MIT) · Made by <a href="https://github.com/ammarhadsan983-prog">Ammar Hassan</a> ·
+    <p>QuickTools <strong>v2.0</strong> · Open source (MIT) · Made by <a href="https://github.com/ammarhadsan983-prog">Ammar Hassan</a> ·
     <a href="https://github.com/ammarhadsan983-prog/quicktools">Star / contribute on GitHub ⭐</a></p>
   </footer>
 
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
+  <script src="app.js?v=2.0"></script>
 </body>
 </html>
